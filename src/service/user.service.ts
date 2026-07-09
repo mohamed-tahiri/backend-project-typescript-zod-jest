@@ -10,8 +10,11 @@ export async function createUser(
   try {
     const user = await UserModel.create(input);
     return omit(user.toJSON(), ["password"]);
-  } catch (error: any) {
-    throw new Error("Error creating user: " + error.message);
+  } catch (error) {
+    const errorMessage =
+      error instanceof Error ? error.message : "Error creating user";
+
+    throw new Error("Error creating user: " + errorMessage, { cause: error });
   }
 }
 

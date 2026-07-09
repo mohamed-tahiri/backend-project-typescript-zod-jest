@@ -7,8 +7,6 @@ import deserializeUser from "./middleware/deserializeUser";
 
 const port = config.get<number>("port");
 
-console.log(port);
-
 const app = express();
 app.use(express.json());
 app.use(deserializeUser);

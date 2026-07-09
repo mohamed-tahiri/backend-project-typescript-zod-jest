@@ -14,7 +14,7 @@ import {
 } from "../schema/product.schema";
 
 export async function createProductHandler(
-  req: Request<{}, {}, CreateProductBody>,
+  req: Request<Record<string, never>, Record<string, never>, CreateProductBody>,
   res: Response,
 ) {
   const userId = res.locals.user._id;
@@ -26,7 +26,7 @@ export async function createProductHandler(
 }
 
 export async function updateProductHandler(
-  req: Request<UpdateProductParams, {}, UpdateProductBody>,
+  req: Request<UpdateProductParams, Record<string, never>, UpdateProductBody>,
   res: Response,
 ) {
   const userId = res.locals.user._id;

@@ -14,6 +14,5 @@ app.use(deserializeUser);
 app.listen(port, async () => {
   log.info(`App is running on port ${port}`);
   await connect();
-
   routes(app);
 });

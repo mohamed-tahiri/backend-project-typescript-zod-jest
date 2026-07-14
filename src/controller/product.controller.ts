@@ -59,6 +59,7 @@ export async function getProductHandler(
   const userId = res.locals.user._id;
 
   const productId = req.params.productId;
+
   const product = await findProductById({ productId, user: userId });
 
   if (!product) {

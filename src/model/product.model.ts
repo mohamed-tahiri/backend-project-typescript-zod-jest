@@ -9,6 +9,7 @@ const nanoid = customAlphabet(
 
 export interface ProductDocument extends mongoose.Document {
   user: UserDocument["_id"];
+  productId: string;
   title: string;
   description: string;
   price: number;

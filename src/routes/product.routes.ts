@@ -13,8 +13,11 @@ import {
 } from "../schema/product.schema";
 import validate from "../middleware/validateResource";
 import requireUser from "../middleware/requireUser";
+import deserializeUser from "../middleware/deserializeUser";
 
 function productRoutes(app: Express) {
+  app.use(deserializeUser);
+
   app
     .route("/api/products")
     .post([requireUser, validate(CreateProductSchema)], createProductHandler);

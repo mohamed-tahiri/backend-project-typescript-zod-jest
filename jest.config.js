@@ -5,7 +5,9 @@ module.exports = {
   testMatch: ["<rootDir>/tests/**/*.test.ts"],
   verbose: true,
   forceExit: true,
-  // clearMocks: true,
+  clearMocks: true,
+  resetMocks: true,
+  restoreMocks: true,
   // Indique à Jest où chercher les fichiers de code
   moduleDirectories: ["node_modules", "src"],
 };

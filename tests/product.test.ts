@@ -7,7 +7,7 @@ import { signJWT } from "../src/utils/jwt.util";
 
 const userId = new mongoose.Types.ObjectId().toString();
 
-export const productPayload = {
+const productPayload = {
   user: new mongoose.Types.ObjectId(userId),
   title: "Canon EOS 1500D DSLR CAMERA WITH 18-55MM LENS",
   description:
@@ -16,7 +16,7 @@ export const productPayload = {
   image: "https://i.imgur.com/QlRphfQ.jpg",
 };
 
-export const userPayload = {
+const userPayload = {
   _id: userId,
   email: "mhdtahiri01@gmail.com",
   name: "Mohamed TAHIRI",
@@ -40,13 +40,13 @@ describe("product", () => {
     describe("given the product does not exist", () => {
       it("should return a 404", async () => {
         const jwt = signJWT(userPayload);
-
         const productId = "product124";
 
-        await supertest(app)
+        const { statusCode } = await supertest(app)
           .get(`/api/products/${productId}`)
-          .set("Authorization", `Bearer ${jwt}`)
-          .expect(404);
+          .set("Authorization", `Bearer ${jwt}`);
+
+        expect(statusCode).toBe(404);
       });
     });
 
